@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test - Portfolio Quest</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            color: #fff;
+            font-family: monospace;
+        }
+        #info {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border: 2px solid #0f0;
+            z-index: 1000;
+            max-width: 400px;
+        }
+        #info h3 { color: #0f0; margin: 0 0 10px 0; }
+        #info p { margin: 5px 0; font-size: 12px; }
+        .error { color: #f00; }
+        .success { color: #0f0; }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h3>🔍 Debug Console</h3>
+        <p id="threejs-status">Checking Three.js...</p>
+        <p id="scene-status">Checking scene...</p>
+        <p id="canvas-status">Checking canvas...</p>
+        <p id="player-status">Checking player...</p>
+        <p id="objects-status">Checking objects...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+    <script>
+        // Debug script to test Three.js setup
+        console.log('%c=== PORTFOLIO QUEST DEBUG ===', 'color: #0f0; font-size: 20px; font-weight: bold');
+
+        function updateStatus(id, message, isError = false) {
+            const el = document.getElementById(id);
+            el.textContent = message;
+            el.className = isError ? 'error' : 'success';
+        }
+
+        // Check Three.js loaded
+        if (typeof THREE !== 'undefined') {
+            updateStatus('threejs-status', '✅ Three.js loaded: ' + THREE.REVISION);
+            console.log('✅ Three.js loaded correctly');
+        } else {
+            updateStatus('threejs-status', '❌ Three.js NOT loaded!', true);
+            console.error('❌ Three.js failed to load');
+        }
+
+        // Create simple scene
+        try {
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a0a2e);
+            updateStatus('scene-status', '✅ Scene created');
+            console.log('✅ Scene created:', scene);
+
+            // Create camera
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 5, 10);
+            console.log('✅ Camera created:', camera);
+
+            // Create renderer
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            document.body.appendChild(renderer.domElement);
+            updateStatus('canvas-status', '✅ Canvas appended to body');
+            console.log('✅ Renderer created and canvas added');
+
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0x4a3366, 0.5);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffd700, 1);
+            dirLight.position.set(10, 20, 10);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            // Create ground
+            const groundGeometry = new THREE.CircleGeometry(30, 32);
+            const groundMaterial = new THREE.MeshStandardMaterial({
+                color: 0x2a2a3a,
+                roughness: 0.9
+            });
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = -Math.PI / 2;
+            ground.receiveShadow = true;
+            scene.add(ground);
+            console.log('✅ Ground created');
+
+            // Create simple player (glowing character made from primitives)
+            const player = new THREE.Group();
+            player.position.set(0, 2, 0);
+            scene.add(player);
+
+            const playerMaterial = new THREE.MeshStandardMaterial({
+                color: 0x2a2a5a,
+                emissive: 0x4444ff,
+                emissiveIntensity: 0.3
+            });
+
+            // Body cylinder
+            const bodyGeometry = new THREE.CylinderGeometry(0.5, 0.5, 1.5, 16);
+            const body = new THREE.Mesh(bodyGeometry, playerMaterial);
+            body.castShadow = true;
+            player.add(body);
+
+            // Head sphere
+            const headGeometry = new THREE.SphereGeometry(0.5, 16, 16);
+            const head = new THREE.Mesh(headGeometry, playerMaterial);
+            head.position.y = 0.75;
+            head.castShadow = true;
+            player.add(head);
+
+            // Feet sphere
+            const feetGeometry = new THREE.SphereGeometry(0.5, 16, 16);
+            const feet = new THREE.Mesh(feetGeometry, playerMaterial);
+            feet.position.y = -0.75;
+            feet.castShadow = true;
+            player.add(feet);
+            updateStatus('player-status', '✅ Player character created');
+            console.log('✅ Player created:', player);
+
+            // Create a few test objects
+            for (let i = 0; i < 3; i++) {
+                const angle = (i / 3) * Math.PI * 2;
+                const distance = 10;
+
+                const boxGeometry = new THREE.BoxGeometry(1.5, 2, 0.3);
+                const boxMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x8b4513,
+                    emissive: 0x8b4513,
+                    emissiveIntensity: 0.3
+                });
+                const box = new THREE.Mesh(boxGeometry, boxMaterial);
+                box.position.set(
+                    Math.cos(angle) * distance,
+                    2,
+                    Math.sin(angle) * distance
+                );
+                box.castShadow = true;
+                scene.add(box);
+            }
+            updateStatus('objects-status', '✅ Test objects created');
+            console.log('✅ Test objects created');
+
+            // Animation loop
+            let rotation = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+
+                // Rotate player
+                player.rotation.y += 0.01;
+
+                // Orbit camera
+                rotation += 0.002;
+                camera.position.x = Math.sin(rotation) * 15;
+                camera.position.z = Math.cos(rotation) * 15;
+                camera.lookAt(0, 2, 0);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+            console.log('✅ Animation loop started');
+            console.log('%c🎮 You should see a spinning character and objects!', 'color: #0f0; font-size: 16px');
+
+        } catch (error) {
+            updateStatus('scene-status', '❌ Error: ' + error.message, true);
+            console.error('❌ Setup failed:', error);
+        }
+
+        // Window resize
+        window.addEventListener('resize', () => {
+            if (typeof camera !== 'undefined' && typeof renderer !== 'undefined') {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        });
+    </script>
+</body>
+</html>

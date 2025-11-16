@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Lux - Portfolio Quest: The Code Warrior</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>⚔️ PORTFOLIO QUEST ⚔️</h1>
+            <p>The Journey of the Code Warrior</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+            <p id="loading-text">Loading Epic Adventure...</p>
+        </div>
+    </div>
+
+    <!-- Game UI Overlay -->
+    <div id="game-ui" style="display: none;">
+        <!-- Health Bar -->
+        <div class="health-container">
+            <div class="health-label">VITALITY</div>
+            <div class="health-bar">
+                <div class="health-fill" id="health-fill"></div>
+            </div>
+            <div class="health-text" id="health-text">100 / 100</div>
+        </div>
+
+        <!-- Combo Counter -->
+        <div class="combo-container" id="combo-container" style="display: none;">
+            <div class="combo-text">COMBO</div>
+            <div class="combo-number" id="combo-number">0</div>
+        </div>
+
+        <!-- Experience / Progress -->
+        <div class="exp-container">
+            <div class="exp-label">PROJECTS DISCOVERED</div>
+            <div class="exp-text" id="exp-text">0 / 8</div>
+        </div>
+
+        <!-- Interaction Prompt -->
+        <div class="interaction-prompt" id="interaction-prompt" style="display: none;">
+            <span>Press [E] to Interact</span>
+        </div>
+
+        <!-- Controls Guide -->
+        <div class="controls-guide">
+            <div class="control-item"><strong>WASD</strong> - Move</div>
+            <div class="control-item"><strong>Mouse</strong> - Camera</div>
+            <div class="control-item"><strong>LMB</strong> - Light Attack</div>
+            <div class="control-item"><strong>RMB</strong> - Heavy Attack</div>
+            <div class="control-item"><strong>E</strong> - Interact</div>
+            <div class="control-item"><strong>Tab</strong> - Portfolio Menu</div>
+        </div>
+
+        <!-- Narrative Text Display -->
+        <div class="narrative-box" id="narrative-box" style="display: none;">
+            <div class="narrative-content" id="narrative-content"></div>
+            <div class="narrative-continue">Press [Space] to continue</div>
+        </div>
+    </div>
+
+    <!-- Portfolio Menu (Tab) -->
+    <div id="portfolio-menu" style="display: none;">
+        <div class="portfolio-content">
+            <h2>⚔️ THE CODE WARRIOR'S ARCHIVES ⚔️</h2>
+            <div class="portfolio-close">Press [Tab] to close</div>
+
+            <div class="portfolio-section">
+                <h3>🌐 LEGENDARY ARTIFACTS (Projects)</h3>
+                <div id="discovered-projects"></div>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>🛡️ WARRIOR SKILLS</h3>
+                <ul class="skills-list">
+                    <li>⚡ Web Development (React, Node.js, Three.js)</li>
+                    <li>🔐 Cybersecurity & Network Engineering</li>
+                    <li>🗡️ Full-Stack Development</li>
+                    <li>🏰 Cloud Infrastructure (AWS)</li>
+                    <li>📜 Database Architecture</li>
+                </ul>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>🔗 MYSTICAL PORTALS</h3>
+                <div class="portfolio-links">
+                    <a href="https://alexflux.com" target="_blank" class="portfolio-link">
+                        🌟 Visit alexflux.com
+                    </a>
+                    <a href="https://github.com/alexlux58" target="_blank" class="portfolio-link">
+                        💻 GitHub Profile
+                    </a>
+                    <a href="https://github.com/alexlux58?tab=repositories" target="_blank" class="portfolio-link">
+                        📚 View All Repositories
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory/Game Over Screen -->
+    <div id="end-screen" style="display: none;">
+        <div class="end-content">
+            <h1 id="end-title"></h1>
+            <p id="end-message"></p>
+            <button id="restart-button">Restart Journey</button>
+        </div>
+    </div>
+
+    <!-- Three.js Core (using r134 for better compatibility) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
+
+    <!-- Game Scripts (Modular Architecture) -->
+    <script src="config.js"></script>
+    <script src="object-pool.js"></script>
+    <script src="game-engine.js"></script>
+    <script src="player.js"></script>
+    <script src="enemies.js"></script>
+    <script src="combat.js"></script>
+    <script src="portfolio-objects.js"></script>
+    <script src="environment.js"></script>
+    <script src="camera-controller.js"></script>
+    <script src="ui-manager.js"></script>
+    <script src="narrative.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
